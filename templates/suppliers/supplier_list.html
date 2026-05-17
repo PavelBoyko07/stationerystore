@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Поставщики{% endblock %}
+
+{% block content %}
+<h2>Список поставщиков</h2>
+<table>
+    <tr>
+        <th>Компания</th>
+        <th>Контактное лицо</th>
+        <th>Телефон</th>
+        <th>Действие</th>
+    </tr>
+    {% for supplier in suppliers %}
+    <tr>
+        <td>{{ supplier.company_name }}</td>
+        <td>{{ supplier.contact_person|default:"-" }}</td>
+        <td>{{ supplier.phone }}</td>
+        <td><a class="btn" href="{% url 'store:supplier_detail' supplier.id %}">Открыть</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Товары{% endblock %}
+
+{% block content %}
+<h2>Список товаров</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:20px;">
+    {% for product in products %}
+    <div class="card" style="flex:1 1 calc(33% - 20px); min-width:250px;">
+        <h3>{{ product.name }}</h3>
+        <p><b>SKU:</b> {{ product.sku }}</p>
+        <p><b>Категория:</b> {{ product.category.name }}</p>
+        <p><b>Поставщик:</b> {{ product.supplier.company_name }}</p>
+        <p><b>Розничная цена:</b> {{ product.unit_price }} ₽</p>
+        <p><b>Оптовая цена:</b> {{ product.wholesale_price }} ₽</p>
+        <p><b>Остаток:</b> {{ product.current_stock }}</p>
+        <a class="btn" href="{% url 'store:product_detail' product.id %}">Открыть</a>
+    </div>
+    {% empty %}
+    <p>Товары не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

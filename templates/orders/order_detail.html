@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Заказ №{{ order.id }}{% endblock %}
+
+{% block content %}
+<h2>Заказ №{{ order.id }}</h2>
+<div class="card">
+    <p><b>Клиент:</b> {{ order.client.name|default:"-" }}</p>
+    <p><b>Дата заказа:</b> {{ order.order_date }}</p>
+    <p><b>Сумма:</b> {{ order.total_amount }}</p>
+    <p><b>Статус:</b> {{ order.status }}</p>
+    <h3>Товары в заказе:</h3>
+    <ul>
+        {% for item in order.items.all %}
+            <li>{{ item.product.name }} x {{ item.quantity }} ({{ item.unit_price_at_order }})</li>
+        {% empty %}
+            <li>Нет товаров</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

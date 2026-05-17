@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Клиенты{% endblock %}
+
+{% block content %}
+<h2>Список клиентов</h2>
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Тип</th>
+        <th>Телефон</th>
+        <th>Скидка (%)</th>
+        <th>Действие</th>
+    </tr>
+    {% for client in clients %}
+    <tr>
+        <td>{{ client.name }}</td>
+        <td>{{ client.type }}</td>
+        <td>{{ client.phone|default:"-" }}</td>
+        <td>{{ client.discount }}</td>
+        <td><a class="btn" href="{% url 'store:client_detail' client.id %}">Открыть</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

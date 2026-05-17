@@ -1,0 +1,42 @@
+<header class="main-header">
+    <div class="header-left">
+        <h1 class="logo">📚 КанцМаркет</h1>
+        <span class="tagline">Учет товаров и заказов</span>
+    </div>
+
+    <nav class="navbar">
+        <a href="{% url 'store:index' %}">Главная</a>
+        <a href="{% url 'store:product_list' %}">Товары</a>
+        <a href="{% url 'store:category_list' %}">Категории</a>
+        <a href="{% url 'store:supplier_list' %}">Поставщики</a>
+        <a href="{% url 'store:client_list' %}">Клиенты</a>
+        <a href="{% url 'store:order_list' %}">Заказы</a>
+    </nav>
+
+    <div class="header-right">
+        {% if user.is_authenticated %}
+            <span>Привет, {{ user.username }} 👋</span>
+            <form method="post" action="{% url 'store:logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button class="btn" type="submit">Выход</button>
+            </form>
+        {% else %}
+            <a class="btn" href="{% url 'store:login' %}">Вход</a>
+            <a class="btn" href="{% url 'store:register' %}">Регистрация</a>
+        {% endif %}
+    </div>
+</header>
+
+<style>
+.main-header { display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:linear-gradient(90deg, #2563eb, #1e40af); color:white; border-bottom-left-radius:16px; border-bottom-right-radius:16px; flex-wrap:wrap; box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+.header-left { display:flex; flex-direction:column;}
+.header-left .logo { font-size:28px; font-weight:700; margin:0;}
+.header-left .tagline { font-size:14px; font-weight:300; opacity:0.85;}
+.navbar { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; margin:10px 0;}
+.navbar a { color:white; text-decoration:none; font-weight:500; padding:6px 12px; border-radius:6px; transition:background 0.2s;}
+.navbar a:hover { background:rgba(255,255,255,0.2);}
+.header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.btn { display:inline-block; background:#2563eb; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:500; transition:background 0.2s, transform 0.2s; cursor:pointer; border:none;}
+.btn:hover { background:#1e40af; transform:translateY(-2px);}
+@media (max-width:900px){.main-header{flex-direction:column;align-items:flex-start;padding:15px 20px;}.navbar{justify-content:flex-start;}.header-right{justify-content:flex-start;margin-top:10px;}}
+</style>

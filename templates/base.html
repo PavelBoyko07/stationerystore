@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин канцтоваров{% endblock %}</title>
+    <style>
+        /* Общие стили */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #222;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* чтобы футер был внизу */
+        }
+
+        .container {
+            width: 90%;
+            margin: 25px auto;
+            flex: 1; /* занимает всё свободное пространство */
+        }
+
+        /* Шапка */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #2563eb, #1e40af);
+            color: white;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-left .logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header-left .tagline {
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.85;
+        }
+
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .profile .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Карточки, таблицы */
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e5e7eb;
+        }
+
+        /* Новые красивые кнопки */
+        .btn {
+            display: inline-block;
+            background: #2563eb;       /* основной синий цвет */
+            color: white;               /* белый текст */
+            padding: 8px 14px;          /* отступы */
+            border-radius: 8px;         /* скругление углов */
+            text-decoration: none;      /* убрать подчеркивание */
+            font-weight: 500;
+            transition: background 0.2s, transform 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #1e40af;        /* темный синий при наведении */
+            transform: translateY(-2px); /* лёгкое движение вверх */
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Футер */
+        footer {
+            background:#111827;
+            color:white;
+            padding:30px 20px;
+            border-top-left-radius:20px;
+            border-top-right-radius:20px;
+        }
+
+        footer .footer-inner {
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            gap:20px;
+            max-width:1200px;
+            margin:auto;
+        }
+
+        footer h3 {
+            margin-bottom:10px;
+        }
+
+        footer a {
+            color:white;
+            text-decoration:none;
+        }
+
+        footer a:hover {
+            text-decoration:underline;
+        }
+
+        footer .footer-bottom {
+            text-align:center;
+            margin-top:20px;
+            opacity:0.7;
+        }
+
+        /* Адаптивность */
+        @media (max-width:900px) {
+            .main-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+            .navbar {
+                justify-content:flex-start;
+            }
+            .header-right {
+                justify-content:flex-start;
+                margin-top:10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        {% include "components/header.html" %}
+        {% include "components/navbar.html" %}
+
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+
+        <footer>
+            <div class="footer-inner">
+                <div style="flex:1 1 200px;">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 123 456 78 90</p>
+                    <p>✉ info@kanzmarket.ru</p>
+                    <p>🏢 г. Москва, ул. Пушкина, д. 10</p>
+                </div>
+                <div style="flex:1 1 200px;">
+                    <h3>Ссылки</h3>
+                    <ul style="list-style:none; padding:0;">
+                        <li><a href="{% url 'store:index' %}">Главная</a></li>
+                        <li><a href="{% url 'store:product_list' %}">Товары</a></li>
+                        <li><a href="{% url 'store:category_list' %}">Категории</a></li>
+                        <li><a href="{% url 'store:order_list' %}">Заказы</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 КанцМаркет. Все права защищены.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Категории{% endblock %}
+
+{% block content %}
+<h2>Список категорий</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:15px; margin-top:20px;">
+    {% for category in categories %}
+    <div class="card" style="
+        flex:1 1 220px;  /* меньше ширина */
+        max-width:250px; /* не растягивается */
+        min-width:180px;
+        background: linear-gradient(135deg, #f3f4f6, #e0e7ff);
+        border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        padding:12px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 15px rgba(0,0,0,0.12)';"
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)';">
+        <h3 style="margin-top:0; font-size:16px;">{{ category.name }}</h3>
+        <p style="margin:5px 0; font-size:14px;"><b>Родительская категория:</b> {{ category.parent_category.name|default:"-" }}</p>
+        <a class="btn" style="
+            display:inline-block;
+            margin-top:6px;
+            background:#2563eb;
+            color:white;
+            padding:5px 10px;
+            border-radius:6px;
+            text-decoration:none;
+            font-size:14px;
+            transition:0.2s;
+        " href="{% url 'store:category_detail' category.id %}"
+           onmouseover="this.style.background='#1e40af';" onmouseout="this.style.background='#2563eb';">
+           Открыть
+        </a>
+    </div>
+    {% empty %}
+    <p>Категории не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

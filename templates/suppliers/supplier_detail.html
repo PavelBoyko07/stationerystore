@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ supplier.company_name }}{% endblock %}
+
+{% block content %}
+<h2>{{ supplier.company_name }}</h2>
+<div class="card">
+    <p><b>Контактное лицо:</b> {{ supplier.contact_person|default:"-" }}</p>
+    <p><b>Телефон:</b> {{ supplier.phone }}</p>
+    <p><b>Email:</b> {{ supplier.email|default:"-" }}</p>
+    <h3>Товары поставщика:</h3>
+    <ul>
+        {% for product in products %}
+            <li><a href="{% url 'store:product_detail' product.id %}">{{ product.name }}</a></li>
+        {% empty %}
+            <li>Нет товаров</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
